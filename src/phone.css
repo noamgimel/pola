@@ -21,8 +21,9 @@ h1{font-size:min(7.6vw,58px);line-height:1.13}h1 .eye{font-size:clamp(16.5px,2.4
 body{font-size:17px}.d{display:none}span.mo{display:inline}p.mo{display:block}
 section{padding-block:56px}h2{font-size:30px;line-height:1.14}.lead{font-size:17.5px;line-height:1.5;margin-top:12px}.fine{font-size:14.5px}
 .ping{--i:2}
-.hero .card{padding:16px 16px 8px;border-radius:22px;margin-top:15px}.hero .card h2{font-size:21px}.hero .card .sub{margin:1px 0 11px;font-size:16px}.hero .card label{margin-bottom:8px}.hero .card input:not(.hp),.hero .card select{height:48px;font-size:16.5px}.pair{gap:8px}.pair select{font-size:16px;padding-inline:12px 28px;background-position:left 11px center;background-size:13px}.hero .card .btn{min-height:54px;margin-top:3px}.hero .card .fine{margin-top:3px;font-size:14.5px}
-.oath{margin-top:20px;font-size:16.5px}
+.hero .card{padding:14px 16px 8px;border-radius:22px;margin-top:13px}.hero .card h2{font-size:21px}.hero .card .sub{margin:1px 0 8px;font-size:16px}.hero .card label{margin-bottom:7px}.hero .card input:not(.hp),.hero .card select{height:48px;font-size:16.5px}.pair{gap:8px}.pair select{font-size:16px;padding-inline:12px 28px;background-position:left 11px center;background-size:13px}.hero .card .btn{min-height:54px;margin-top:3px}.hero .card .fine{margin-top:3px;font-size:14.5px}
+.hero .card .ok{font-size:14.5px;gap:9px;margin:-1px 0 8px}.oath{margin-top:20px;font-size:16.5px}
+h1 .hi{margin:.1em -20px .12em 0;padding:.3em 20px .06em .3em;border-radius:3px 0 0 3px}h1 .hi::before{height:11px;background-size:48px 16px}
 .strip h2{font-size:29px;line-height:1.14}.strip .in>div:first-child>p{font-size:17.5px;margin-top:10px}.strip a{display:flex;justify-content:space-between;min-height:54px;margin-top:18px;padding:4px 18px}.duo .m{max-width:97%;font-size:16.5px}.duo .chat{padding-bottom:98px}
 .tale h2{font-size:29px;line-height:1.14}.log{margin-top:22px}.log li{padding-bottom:17px}.gone{min-height:410px;border-radius:22px}.gone>div{padding:22px 20px}.gone strong{font-size:43px}.moral{font-size:20.5px}.moral small{font-size:16px}
 /* השיחה עם דני: מקצה לקצה, בלי כרטיס בתוך כרטיס */
