@@ -13,7 +13,7 @@ const ORIGIN='https://'+CFG.liveHost,NICHES=JSON.parse(await rd('src/niches.json
 await fs.rm('dist',{recursive:true,force:true});for(const d of['f','i'])await fs.mkdir('dist/'+d,{recursive:true});
 
 // הדף: עיצוב וקוד נכנסים לתוך הקובץ, בקשה אחת
-const css=(await rd('src/style.css')+await rd('src/media.css')).replace(/\n+/g,'\n'),json=x=>JSON.stringify(x).replace(/</g,'\\u003c'),shekel=x=>x.replace(/(\d) ₪/g,'$1\u00a0₪');
+const css=(await rd('src/style.css')+await rd('src/media.css')+await rd('src/phone.css')).replace(/\n+/g,'\n'),json=x=>JSON.stringify(x).replace(/</g,'\\u003c'),shekel=x=>x.replace(/(\d) ₪/g,'$1\u00a0₪');
 const js=(await rd('src/app.js')).replace('__CONFIG__',()=>json({...CFG,formId,formKey})).replace('__NICHES__',()=>shekel(json(NICHES)));
 const P=JSON.parse(await rd('src/promise.json')); // נוסח ההבטחה וההחזר. משנים שם, ומתעדכן בכל הדף
 const LOGO=(await rd('src/brand/logo.svg')).trim(),POLA='<svg viewBox="0 0 100 100" focusable="false"><use href="#pola"/></svg>'; // הדמות מצוירת פעם אחת בתוך הלוגו

@@ -4,32 +4,24 @@
 /* טלפון: מסגרת, שורת מצב, שם, שיחה ושורת כתיבה */
 .phone,.stage .phone{position:relative;width:min(304px,100vw - 84px);max-width:none;margin-inline:auto;padding:9px;border-radius:47px;background:#050d09;box-shadow:0 0 0 2px #56705f,0 0 0 3.5px #0a1a12,0 34px 60px -22px rgb(0 0 0/.75)}
 .phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:3px;background:#56705f}.phone::before{right:-6.5px;top:132px;height:66px}.phone::after{left:-6.5px;top:112px;height:40px;box-shadow:0 52px 0 #56705f}
-.scr,.stage .scr{border-radius:38px;overflow:visible;background:radial-gradient(circle at 5px 5px,#d9e4da 1.4px,transparent 1.6px) 0 0/22px 22px,#e9efe9;min-height:560px}
-.bar{position:relative;display:flex;justify-content:space-between;align-items:center;height:34px;padding:4px 24px 0;background:var(--white);border-radius:38px 38px 0 0;font-weight:700;font-size:13.5px;line-height:1}.bar i{position:absolute;inset:8px 0 auto;margin:auto;width:78px;height:21px;border-radius:12px;background:#050d09}.bar svg{direction:ltr}
+.scr,.stage .scr{border-radius:38px;overflow:hidden;background:radial-gradient(circle at 5px 5px,#d9e4da 1.4px,transparent 1.6px) 0 0/22px 22px,#e9efe9;min-height:560px}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;height:34px;padding:4px 24px 0;background:var(--white);font-weight:700;font-size:13.5px;line-height:1}.bar i{position:absolute;inset:8px 0 auto;margin:auto;width:78px;height:21px;border-radius:12px;background:#050d09}.bar svg{direction:ltr}
 .scr header{display:flex;align-items:center;gap:9px;padding:8px 13px 10px;font-size:16px;line-height:1.2}.av{flex:none;width:38px;height:38px;border-radius:50%;overflow:hidden}.av svg{display:block;width:100%;height:100%}.who{flex:1}.scr header small{font-size:13.5px;line-height:1.25}.tag{flex:none;font-weight:600;font-size:12.5px;color:var(--mute);background:#e7ede7;border-radius:6px;padding:2px 7px}
 .chat{padding:12px 11px 16px}.type{display:flex;align-items:center;gap:8px;padding:0 11px 24px;position:relative;color:var(--mute);font-size:15px}.type span{flex:1;background:var(--white);border-radius:20px;padding:7px 15px}.type i{flex:none;width:37px;height:37px;border-radius:50%;background:radial-gradient(circle,#fff 0 5px,transparent 5.6px),var(--green)}.type::after{content:"";position:absolute;inset:auto 0 8px;margin:auto;width:104px;height:4px;border-radius:3px;background:#10231a}
 /* פתיחה */
-.hero{padding-bottom:clamp(26px,3vw,44px)}.hero .in{align-items:center}.hero .in>div:first-child{padding-bottom:0}.hero .phone{margin-inline:auto}.hero .m{font-size:16px;max-width:88%}
-.ping{position:relative;inset:auto;width:auto;margin:8px -46px 0;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;font-size:16px;line-height:1.3;box-shadow:0 18px 34px -12px rgb(4 20 12/.55)}.ping p{flex:none}.ping b{font-size:18.5px}.ping small{font-size:13.5px;margin:0}.ping em{display:block;font-style:normal;font-weight:700;font-size:25px;line-height:1.1;white-space:nowrap}
-@media(max-width:900px){h1{font-size:min(11.4vw,70px)}
-.hero{padding-top:14px}.hero .in{display:flex;flex-direction:column;align-items:stretch;gap:0}.hero .in>div:first-child,.act{display:contents}.hero .lead{margin-top:8px}.act .btn{margin-top:14px}.duo{order:1;margin-top:18px}.act a:not(.btn){order:2;margin-top:18px;text-align:center}.hero .fine{order:3;max-width:24em;margin-inline:auto}}
-@media(max-width:600px){h1 .eye{font-size:17px;margin-bottom:3px}.hero .lead{font-size:17.5px;line-height:1.36;margin-top:6px}.hero .btn{min-height:54px;margin-top:12px}.duo{margin-top:14px}
-.hero .scr{min-height:500px}.hero .bar{height:29px;padding-top:3px}.hero .bar i{top:6px;height:18px}.hero .scr header{padding:4px 11px 6px}.hero .av{width:32px;height:32px}.hero .chat{padding:8px 9px 12px;gap:6px}.hero .m{font-size:15.5px;line-height:1.3;padding:5px 11px 6px;max-width:94%}.ping{margin:4px -36px 0;padding:8px 14px 9px;font-size:15px;line-height:1.25}.ping b{font-size:17px}.ping em{font-size:22px}.ping small{font-size:13px}.d{display:none}}
-@media(max-width:389px){.hero .phone{width:min(304px,100vw - 58px)}.ping{margin-inline:-26px}.hero .scr header{gap:7px;font-size:15.5px;padding-inline:9px}.hero .tag{padding-inline:5px;font-size:12px}.ping em{font-size:min(22px,6vw)}}
-@media(max-width:600px) and (max-height:700px){.hero{padding-top:6px}h1 .eye{margin-bottom:0}.hero .lead{font-size:16.5px;margin-top:4px}.hero .btn{min-height:52px;margin-top:10px}.duo{margin-top:11px}.hero .m{padding:4px 11px 5px}.hero .chat{gap:5px;padding-top:7px}.ping{padding:6px 14px 7px}}
+.hero{padding-bottom:clamp(26px,3vw,44px)}.hero .in{align-items:center}.hero .in>div:first-child{padding-bottom:0}.hero .phone{margin-inline:auto}.hero .chat{padding-bottom:126px}.hero .m{font-size:16px;max-width:88%}
+.ping{position:absolute;inset:auto -26px 92px;width:auto;margin:0;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:4px 12px;font-size:16px;line-height:1.3;box-shadow:0 18px 34px -12px rgb(4 20 12/.55)}.ping p{flex:none}.ping b{font-size:18.5px}.ping small{font-size:13.5px;margin:0}.ping em{display:block;font-style:normal;font-weight:700;font-size:25px;line-height:1.1;white-space:nowrap}
+/* השיחה בראש הדף נכנסת פעם אחת, הודעה אחרי הודעה, ובסוף ההתראה */
+.ping{--i:4}@media(prefers-reduced-motion:no-preference){.hero .m,.ping{animation:pop .36s ease-out backwards;animation-delay:calc(.3s + var(--i,0)*.75s)}}
 /* הדגמה */
 .talk .again{margin-top:0;padding-bottom:clamp(24px,4vw,48px);scroll-margin-top:8px}.talk .again h2{max-width:17em}.stage .phone{width:min(336px,100%)}.stage .scr{min-height:620px}.stage .fine{margin-bottom:0}.story{margin-top:16px;background:var(--paper);border-radius:16px}.story .time{margin-top:6px}.story .punch{margin-top:22px;padding-bottom:26px;max-width:none}
 /* מה שהלקוח חשב */
 .un ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(20px,2.6vw,36px)}.un li{display:flex;flex-direction:column}.un li p{margin:12px 4px 14px;color:var(--ink)}.un li b{margin-top:auto;align-self:flex-start;background:var(--tape);border-radius:8px;padding:4px 12px;font-size:17px}.un .num{margin-top:40px}
-@media(max-width:600px){.tabs{gap:8px}.tabs button{font-size:16px;padding:5px 13px}.stage .scr header{font-size:15px;gap:7px;padding-inline:9px}.stage .av{width:34px;height:34px}}
-@media(max-width:900px){.un ul{grid-template-columns:minmax(0,1fr)}.stage .scr{min-height:0}}
 @media(max-width:640px){.back{grid-template-columns:minmax(0,1fr)}.back em{grid-area:auto;margin:2px 0}}
 /* 27/12: פולה מציגה את עצמה, החייאת הצעות */
 .hero .lead b{color:#fff}.hero .fine span{display:inline-block}.old{align-self:center;background:#fbf0c4;color:#4a3d08;border-radius:9px;padding:3px 12px;font-size:14px;line-height:1.35;font-weight:600;margin:0}
 .strip h2{font-size:clamp(27px,3.5vw,44px);line-height:1.12}.strip .in p{font-weight:500;font-size:clamp(17.5px,1.7vw,21px);line-height:1.42;max-width:36em;margin-top:8px;text-wrap:pretty}.strip a{display:inline-block;font-weight:700;font-size:clamp(17px,1.6vw,20px);padding-block:10px;margin-top:4px;text-underline-offset:4px;color:var(--ink)}
 .sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px calc(-1*clamp(16px,2vw,26px)) -12px;padding:13px clamp(16px,2vw,26px);background:var(--tape);border-radius:0 0 18px 18px;font-size:16.5px;line-height:1.3}.board .sum span{color:var(--ink);font-size:16.5px}.sum b{font-size:23px;white-space:nowrap}
-@media(max-width:600px){.old{font-size:13px;padding:1px 10px}}
-@media(max-width:600px) and (max-height:735px){.nav .in{min-height:0;height:52px}.nav .logo svg{width:146px;height:39px}.hero{padding-top:2px}h1 .eye{line-height:1.35}h1{line-height:1.08}.hero .bar{height:27px}.hero .scr header{padding-block:2px 4px}.old{line-height:1.25}.hero .chat{padding-top:6px}}
 /* 27/12: דוגמה לכל תחום, מצב בדיקה, שדה מלכודת */
 .trades button{min-height:48px;font-size:17px;padding:5px 16px}.trades [aria-selected=true]{background:var(--deep);color:#fff}
 .ex{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.1fr);gap:0 clamp(18px,2.4vw,34px);align-items:center;background:var(--white);border-radius:20px;padding:clamp(18px,2.6vw,34px);box-shadow:0 26px 50px -34px rgb(11 51 32/.5)}
@@ -41,7 +33,6 @@
 .hp{position:absolute!important;inset-inline-start:-9999px;width:1px!important;height:1px!important;opacity:0}
 .testing{position:fixed;z-index:60;top:76px;inset-inline-start:10px;background:#b3261e;color:#fff;border-radius:8px;padding:2px 11px;font-size:13.5px;font-weight:600;pointer-events:none}
 @media(max-width:900px){.ex{grid-template-columns:minmax(0,1fr);gap:16px}.ex .chat{min-height:0}.ex .fine{margin-top:0}.slip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline}.slip small,.slip span{grid-column:1/-1}.slip em{margin:0;font-size:25px}.slip b{font-size:20px}}
-@media(max-width:600px){.trades{gap:8px}.trades button{font-size:16px;padding:4px 13px}}
 /* מדיניות פרטיות */
 .legal{padding-block:clamp(34px,6vw,72px) clamp(50px,7vw,90px);background:var(--white)}.legal .in{max-width:760px}.legal h1{font-size:clamp(34px,5vw,52px)}.legal h2{font-size:clamp(22px,2.4vw,27px);line-height:1.25;margin-top:34px}.legal p,.legal ul{margin-top:10px}.legal .fine{margin:8px 0 18px}.legal li{position:relative;padding-inline-start:20px;margin-top:7px}.legal li::before{content:"";position:absolute;inset-inline-start:2px;top:.66em;width:7px;height:7px;border-radius:2px;background:var(--green)}.legal .home{margin-top:38px}a.lnk{display:inline-flex;align-items:center}
 /* 27/12: עיגון קישורים, ליטוש אחרי הלוגו החדש */
@@ -52,9 +43,7 @@ section[id]{scroll-margin-top:-40px}.talk .again{scroll-margin-top:16px}.hero .s
 /* בטלפון הטופס עולה לפני השלבים, כדי שמי שלחץ על הכפתור יראה מיד איפה כותבים */
 .final .two{display:flex;flex-direction:column;align-items:stretch;gap:0}.final .two>div{display:contents}.final .card{margin-top:22px}.final .steps{order:1;margin-top:34px}
 .foot .in{flex-direction:column;align-items:flex-start;gap:10px}}
-@media(max-width:360px){.hero .btn,.stick .btn,.card .btn,.go2 .btn,.calc .btn{font-size:18.5px;padding-inline:12px}.note{padding-inline:16px}.note div{gap:10px;font-size:16.5px}.board .sum b{font-size:21px}.board .sum span{font-size:15.5px}}
 @media(min-width:901px) and (max-width:1000px){.gain{gap:0 26px}.gain b{font-size:34px}}
-@media(max-height:480px) and (max-width:950px){.nav{position:static}.hero{padding-top:4px}h1{font-size:44px}h1 .eye{margin-bottom:2px}.hero .lead{max-width:none}}
 /* 27/12: שם מעל ההודעות של פולה, והדגמה שבנויה לטלפון */
 .by{display:block;font-style:normal;font-weight:700;font-size:13px;line-height:1.25;color:var(--green)}.m mark{background:#ffe98a;color:inherit;border-radius:5px;padding:0 5px;white-space:nowrap}[tabindex="-1"]:focus{outline:0}
 .note small{display:block;font-size:14.5px;margin-bottom:2px}.note{margin-top:0}.next{display:none}
@@ -64,8 +53,5 @@ section[id]{scroll-margin-top:-40px}.talk .again{scroll-margin-top:16px}.hero .s
 .note{padding:14px 18px 6px}.note h3{font-size:21px;margin-bottom:6px}.note div{padding:7px 0;font-size:16.5px}.what{margin-top:12px;font-size:17.5px;max-width:none}
 .next{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;margin-top:14px;padding:8px 18px;border:1.5px solid #ffffff80;border-radius:14px;background:none;font-weight:600;font-size:17px;line-height:1.3;text-align:start;text-wrap:balance}.next::after{content:"";flex:none;width:9px;height:9px;border:solid var(--tape);border-width:0 0 3px 3px;transform:rotate(45deg)}
 .stage .fine{margin-top:14px;font-size:14.5px}}
-@media(max-width:600px){.by{font-size:12.5px;line-height:1.15}.talk .again{margin-inline:-10px;padding-inline:14px}.talk .again .lead{margin-top:10px;font-size:17.5px;line-height:1.4}
-.tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:12px -14px 10px;padding:4px 14px;padding-inline-end:44px;-webkit-mask-image:linear-gradient(to right,transparent,#000 44px);mask-image:linear-gradient(to right,transparent,#000 44px)}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;font-size:16.5px;padding:5px 16px;border-radius:24px}}
-@media(max-width:600px) and (max-height:780px){.duo{margin-top:9px}.hero .phone{padding-top:8px}.hero .bar{height:25px;padding-top:2px}.hero .bar i{top:5px;height:17px}.hero .scr header{padding-block:1px 3px}.hero .av{width:32px;height:32px}.hero .chat{padding-top:5px;gap:4px}.hero .m{line-height:1.25;padding-block:3px 4px}.ping{margin-top:3px;padding-block:5px 6px}.ping,.ping b{line-height:1.2}}
 /* עמוד לא נמצא */
 .lost{min-height:calc(100vh - 60px);display:grid;align-items:center}.lost svg{width:108px;height:108px;border-radius:50%;margin-bottom:22px}.lost .lead{margin-bottom:26px}

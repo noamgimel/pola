@@ -27,7 +27,7 @@ const glide=(to,done)=>{halt();const a=scrollY,y=()=>Math.max(0,Math.min(to(),do
  if(calm.matches){const m=$('#main'),out=m.animate([{opacity:1},{opacity:0}],{duration:130,fill:'forwards'});out.onfinish=()=>{scrollTo(0,y());out.cancel();m.animate([{opacity:0},{opacity:1}],{duration:240});done&&done()};return}
  run(Math.min(1400,420+9*Math.sqrt(d)),k=>scrollTo(0,a+(y()-a)*k),done)};
 const spot=e=>{const c=getComputedStyle(e),p=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;return()=>e.getBoundingClientRect().top+scrollY-p-(parseFloat(c.scrollMarginTop)||0)};
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('skip')||e.metaKey||e.ctrlKey||e.shiftKey)return;const h=a.getAttribute('href'),t=h==='#top'?null:$(h);if(!t&&h!=='#top')return;e.preventDefault();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('skip')||e.metaKey||e.ctrlKey||e.shiftKey)return;const h=a.getAttribute('href'),t=h==='#top'?null:$(h);if(!t&&h!=='#top')return;e.preventDefault();a.closest('dialog')?.close();
  glide(t?spot(t):()=>0,()=>{if(!t)return history.replaceState(null,'',location.pathname+location.search);history.pushState(null,'',h);const f=t.querySelector('h2')||t;f.tabIndex=-1;f.focus({preventScroll:true})})});
 // בטלפון: אם מה שנפתח נמצא מתחת למסך, גוללים אליו
 const reveal=e=>{if(innerWidth>900)return;const n=$('.nav').getBoundingClientRect().bottom,t=e.getBoundingClientRect().top;if(t<n||t>innerHeight*.4)glide(()=>e.getBoundingClientRect().top+scrollY-Math.max(0,$('.nav').getBoundingClientRect().bottom)-12)};
@@ -94,7 +94,9 @@ $('#lead').onsubmit=async e=>{e.preventDefault();const f=e.target,say=$('.say'),
   f.innerHTML='<h3 tabindex="-1"></h3><p style="margin-top:8px">אחזור אליכם לתאם שיחה של רבע שעה. בינתיים חפשו בוואטסאפ הצעה אחת שלא ענו לכם עליה.<br>נועם</p>';const h=f.querySelector('h3');h.textContent=lead.name+', קיבלתי';h.focus()
  }catch(x){b.disabled=false;b.textContent=old;ev('lead_error',{code:typeof x==='number'?x:0});say.textContent=(x===429?'נשלחו מכאן כבר כמה פניות. נסו שוב בעוד עשר דקות':'משהו נתקע והפרטים לא נשלחו. נסו שוב עוד רגע')+(CONFIG.whatsapp?', או כתבו לנו בוואטסאפ.':'.')}};
 if(CONFIG.whatsapp){const u='https://wa.me/'+CONFIG.whatsapp,t='היי, יש לי שאלה על המעקב אחרי הצעות מחיר';for(const[p,c]of[['.act',''],['#stick','btn wa']]){const a=document.createElement('a');a.href=u+'?text='+encodeURIComponent(t);a.className=c;a.textContent=c?'וואטסאפ':'יש לי שאלה, בוואטסאפ';$(p).append(a)}}
-$$('[data-d]').forEach(b=>b.onclick=()=>$('#'+b.dataset.d).showModal());
+$$('[data-d]').forEach(b=>b.onclick=()=>$('#'+b.dataset.d).showModal());$('#menu').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
+$('#more').onclick=e=>{const o=$('.doc').classList.toggle('full');e.currentTarget.setAttribute('aria-expanded',o);e.currentTarget.textContent=o?'להסתיר פירוט':'מה כלול בכל שורה?'};
+const swipe=$('.un ul');if(swipe.scrollWidth>swipe.clientWidth+1){swipe.tabIndex=0;swipe.setAttribute('aria-label','מה שהלקוח חשב, אפשר לגלול לצד')}
 const vis=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));$('#stick').classList.toggle('on',!vis.size)});[$('.hero'),$('#form')].forEach(e=>io.observe(e));
 const once=new IntersectionObserver(es=>{if(es[0].isIntersecting){show(cur,1);ev('demo_view');once.disconnect()}},{rootMargin:'0px 0px -22% 0px'});once.observe($('#stage header'));
 }
