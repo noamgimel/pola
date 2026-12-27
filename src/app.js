@@ -15,7 +15,8 @@ const ev=(n,p={})=>{(window.dataLayer=window.dataLayer||[]).push({event:n,...p})
 /* מאיפה הגיע: באותם ערכים שגי וור מכירה */
 const from=(()=>{const o={};for(const k of['utm_source','utm_medium','utm_campaign','utm_content','utm_term'])if(Q.get(k))o[k]=Q.get(k);const fb=Q.get('fbclid')||'',u=o.utm_source||'';let h='';try{h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''}catch{}if(h===location.hostname)h='';
  const[a,b]=TEST?['test','בדיקה']:/^(fb|ig|meta)$|facebook|instagram/i.test(u)?['meta_ad','קמפיין מטא']:u?['utm','קמפיין: '+u]:fb||/(^|\.)(facebook\.com|instagram\.com|fb\.com|fb\.me)$/i.test(h)?['meta','פייסבוק / אינסטגרם']:h?['referral','הפניה: '+h]:['direct','ישיר'];
- return{utm_source:'direct',...o,traffic_source:a,traffic_source_label:b,is_test:TEST,...(fb&&{fbclid:fb}),...(h&&{referrer_host:h})}})();
+ return{utm_source:'direct',...o,traffic_source:a,traffic_source_label:'פולה · '+b, // כך מבדילים בגי וור בין פולה למשפכים אחרים
+ is_test:TEST,...(fb&&{fbclid:fb}),...(h&&{referrer_host:h})}})();
 
 /* הדגמה: מה דני עונה, איך פולה מקדמת, ומה מגיע לבעל העסק */
 const perg=(c,l,x='')=>`<svg viewBox="0 0 120 90" role="img" aria-label="${l}"><path fill="#dcebf3" d="M0 0h120v90H0z"/><path fill="#f7f4ec" d="M0 18h46v52H0z"/><path fill="#9fb7c4" d="M10 34h22v36H10z"/><path fill="#7fae6f" d="M0 70h120v20H0z"/><path fill="#d9cfbd" d="M34 70h78l8 12H26z"/><g fill="${c}"><path d="M40 24h74v5H40z"/><path d="M104 29h5v46h-5zM44 29h4v41h-4z"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${43+i*8} 18h3.5v7h-3.5z"/>`).join('')}</g><path fill="#5d4a3a" d="M62 58h30v3H62zM66 61h2.5v13H66zM86 61h2.5v13H86z"/><path fill="#fefefd" d="M56 63h7v3h-7zM92 63h7v3h-7zM57 66h1.5v8H57zM61 66h1.5v8H61zM93 66h1.5v8H93zM97 66h1.5v8H97z"/>${x}</svg>`;
