@@ -61,12 +61,14 @@ const flag=(id,msg)=>{const l=$(id).closest('label');l.classList.toggle('bad',!!
 $('#lead').addEventListener('input',e=>{if(e.target.id==='tr')other();flag('#'+e.target.id,'')});
 setT(Q.get('trade'));pick(Math.max(0,TR.indexOf(Q.get('trade')))); // קישור עם ‎?trade=שיפוצים פותח את הדוגמה של התחום
 const LID='pola-'+(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,12)); // מזהה קבוע: אותו ליד לא נקלט פעמיים
+// בלי https ו־www: גי וור חוסמת כספאם פנייה עם שני סימני קישור, וכתובת מלאה אחת נספרת כשניים
+const site=()=>$('#st').value.replace(/https?:\/*|www\./gi,'').replace(/[?#]\S*/g,'').replace(/\s+/g,' ').replace(/\/+(?=\s|$)/g,'').trim();
 const digits=()=>$('#ph').value.replace(/\D/g,'').replace(/^972/,'0');
 $('#lead').onsubmit=async e=>{e.preventDefault();const f=e.target,say=$('.say'),v=i=>$(i).value.trim();
  const bad=[['#nm',!/\p{L}{2}/u.test(v('#nm'))?'חסר שם':/@|(\d\D*){4}/.test(v('#nm'))&&'כאן רק שם. לטלפון יש שדה נפרד'],['#ph',!/^0(5\d|7\d|[23489])\d{7}$/.test(digits())&&'המספר לא נראה תקין'],['#tr',!v('#tr')&&'צריך לבחור תחום'],['#ot',v('#tr')==='אחר'&&v('#ot').length<2&&'כתבו לנו מה אתם עושים'],['#qt',!v('#qt')&&'צריך לבחור כמות']];
  bad.forEach(([i,m])=>flag(i,m||''));const first=bad.find(x=>x[1]);if(first){$(first[0]).focus();return}
  const trade=v('#tr')==='אחר'?v('#ot'):v('#tr'),open=v('#qt');
- const notes=['תחום: '+trade,'הצעות פתוחות מחצי השנה האחרונה: '+open,touched&&`מהמחשבון: ${calc.open_quotes} הצעות פתוחות, עסקה ממוצעת ${nis(calc.avg_deal)}, ${calc.deals_month} עסקאות בחודש. ביחד מחכים ${nis(calc.open_total)}`].filter(Boolean).join('\n');
+ const notes=['תחום: '+trade,'הצעות פתוחות מחצי השנה האחרונה: '+open,site()&&'אתר: '+site(),touched&&`מהמחשבון: ${calc.open_quotes} הצעות פתוחות, עסקה ממוצעת ${nis(calc.avg_deal)}, ${calc.deals_month} עסקאות בחודש. ביחד מחכים ${nis(calc.open_total)}`].filter(Boolean).join('\n');
  const lead={form_id:CONFIG.formId,secret_key:CONFIG.formKey,submission_id:LID,name:v('#nm'),phone:digits(),notes,hp:v('#hp'),page_url:location.origin+location.pathname,...from};
  if(!CONFIG.formId||!CONFIG.formKey){say.textContent='הטופס עוד לא מחובר, והפרטים לא נשלחו.';return}
  const b=f.querySelector('[type=submit]'),old=b.textContent;b.disabled=true;b.textContent='שולח...';
