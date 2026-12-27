@@ -16,9 +16,9 @@ h1,h2{font-weight:700;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}.g :focus-visible{outline-color:var(--tape)}
 .g{background:var(--deep);color:#fff}.g .fine{color:#c9dace}.g .card .fine{color:var(--mute)}.w{background:var(--white)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-.nav{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff}.nav .in{display:flex;align-items:center;gap:26px;height:68px}.logo{font-weight:700;font-size:22px;text-decoration:none;white-space:nowrap}
+.nav{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff}.nav .in{display:flex;align-items:center;gap:26px;height:68px}.logo{flex:none;text-decoration:none}.logo svg{display:block;width:180px;height:48px}
 .nav nav{display:flex;gap:24px;margin-inline:auto;font-size:16.5px}.nav nav a{text-decoration:none;padding-block:12px}.nav nav a:hover{color:var(--tape)}.nav .btn{min-height:46px;font-size:17px;padding:8px 18px}
-@media(max-width:900px){.nav nav{display:none}.nav .in{justify-content:space-between;height:60px}.nav .btn{display:none}.logo{font-size:20px}}
+@media(max-width:900px){.nav nav{display:none}.nav .in{justify-content:space-between;height:60px}.nav .btn{display:none}.logo svg{width:158px;height:42px}}
 .hero{padding-block:clamp(26px,4vw,64px) 0;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:end}.hero .in>div:first-child{align-self:center;padding-bottom:clamp(0px,4vw,56px)}
 .eye{font-size:clamp(18px,1.7vw,22px);font-weight:500;color:var(--tape);margin-bottom:12px}h1{font-size:clamp(38px,5.1vw,66px)}h1 span{display:block}
 .hero .lead{font-size:clamp(19px,1.75vw,23px);line-height:1.45;color:#e6f1e9;max-width:27em}.act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:26px}.act a:not(.btn){font-weight:600;padding-block:10px;text-underline-offset:4px}.hero .fine{margin-top:12px;font-size:16.5px}
