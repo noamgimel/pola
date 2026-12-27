@@ -56,4 +56,4 @@ section[id]{scroll-margin-top:-40px}.talk .again{scroll-margin-top:16px}.hero .s
 @media(min-width:901px) and (max-width:1000px){.gain{gap:0 26px}.gain b{font-size:34px}}
 @media(max-height:480px) and (max-width:950px){.nav{position:static}.hero{padding-top:4px}h1{font-size:44px}h1 .eye{margin-bottom:2px}.hero .lead{max-width:none}}
 /* עמוד לא נמצא */
-.lost{min-height:70vh;display:grid;align-items:center}.lost svg{width:108px;height:108px;border-radius:50%;margin-bottom:22px}.lost .lead{margin-bottom:26px}
+.lost{min-height:calc(100vh - 60px);display:grid;align-items:center}.lost svg{width:108px;height:108px;border-radius:50%;margin-bottom:22px}.lost .lead{margin-bottom:26px}
