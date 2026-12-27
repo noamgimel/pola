@@ -8,36 +8,42 @@ html{scroll-padding-top:56px}html:has(dialog[open]){overflow:hidden}
 .burger{display:grid;place-items:center;width:48px;height:48px;margin-inline-end:-12px;padding:0;background:none;border:0;color:#fff}.burger i,.burger i::before{display:block;width:24px;height:2.5px;border-radius:2px;background:currentColor}.burger i{transform:translateY(-4px)}.burger i::before{content:"";width:16px;transform:translateY(8px)}
 .menu[open]{display:block;width:100%;max-width:none;margin:0;padding:4px 20px 28px;border-radius:0 0 24px 24px;background:var(--deep);color:#fff}.menu form{display:flex;justify-content:flex-end}.menu .x{position:relative;width:48px;height:48px;margin-inline-end:-12px;background:none;border:0;color:#fff}.menu .x::before,.menu .x::after{content:"";position:absolute;inset:0;margin:auto;width:24px;height:2.5px;border-radius:2px;background:currentColor;transform:rotate(45deg)}.menu .x:focus-visible{outline-offset:-5px}.menu .x::after{transform:rotate(-45deg)}
 .menu nav a{display:flex;align-items:center;min-height:52px;font-size:21px;font-weight:600;text-decoration:none;border-bottom:1px solid #ffffff24}.menu nav a:last-child{border:0}.menu .btn{width:100%;margin-top:16px}
-/* ראש הדף: פחות טקסט, והטלפון נחתך במטר הצהוב */
-.hero{padding:clamp(14px,3vw,40px) 0 0}.hero .in{display:block}
-h1{font-size:min(11.2vw,68px);line-height:1.08}h1 .eye{font-size:clamp(17px,2.6vw,22px);line-height:1.4;margin-bottom:6px}
-.hero .lead{font-size:clamp(18px,2.6vw,22px);line-height:1.45;margin-top:12px}.act{display:block;margin-top:18px}.act a:not(.btn){display:none}.btn{border-radius:14px}.hero .btn{width:100%;min-height:56px}.hero .fine{text-align:center;margin-top:12px}
-.duo{margin-top:20px}.hero .phone{width:min(340px,100vw - 72px);padding:8px 8px 0;border-radius:44px 44px 0 0}.hero .scr{min-height:0;border-radius:36px 36px 0 0}.hero .type{display:none}
-.hero .phone::before{top:104px}.hero .phone::after{top:88px}
-.hero .bar{height:28px;padding:4px 24px 0}.hero .bar i{top:6px;width:72px;height:19px}.hero .scr header{padding:5px 14px 9px;font-size:16.5px}.hero .av{width:36px;height:36px}
-.hero .chat{padding:10px 12px 96px;gap:8px}.hero .m{font-size:16.5px;line-height:1.35;padding:7px 13px 8px;max-width:97%}.hero .old{font-size:13.5px;padding:2px 12px}
-.ping{inset:auto -18px 18px;padding:10px 18px 11px;border-radius:18px;line-height:1.3}.ping b{font-size:19px}.ping em{font-size:25px}
+/* ראש הדף: מסר קצר, ומיד הטופס, עד הכפתור במסך הראשון */
+.btn{border-radius:14px}.hero{padding:clamp(12px,3vw,40px) 0 34px;background:linear-gradient(var(--deep),rgb(11 51 32/0) 120px),radial-gradient(90% 44% at 50% 62%,rgb(48 140 86/.66),rgb(34 116 69/.3) 50%,transparent 82%),radial-gradient(70% 24% at 0 104%,rgb(255 210 31/.28),transparent 74%),linear-gradient(#0b3320,#062516)}.hero .in{display:block}
+h1{font-size:min(7.6vw,58px);line-height:1.13}h1 .eye{font-size:clamp(16.5px,2.4vw,21px);line-height:1.4;margin-bottom:5px}
+.hero .lead{font-size:clamp(17.5px,2.5vw,21px);line-height:1.42;margin-top:9px}.hero .card{max-width:none;margin-top:18px}.act{display:block}
+.strip .in{display:block}.strip .in>div:first-child{padding-block:22px 0}.duo{padding-top:30px}.ping{inset:auto -16px 18px}.ping b{font-size:19px}
+.tale .two{display:block}.gone{margin-top:30px;min-height:440px}.moral{margin-top:26px}
 .stick{padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:rgb(11 51 32/.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.stick .btn{min-height:52px}
-.un ul{grid-template-columns:minmax(0,1fr)}.stage .scr{min-height:0}
+.stage .scr{min-height:0}
 }
 @media(max-width:600px){
 body{font-size:17px}.d{display:none}span.mo{display:inline}p.mo{display:block}
 section{padding-block:56px}h2{font-size:30px;line-height:1.14}.lead{font-size:17.5px;line-height:1.5;margin-top:12px}.fine{font-size:14.5px}
-.hero{padding:12px 0 0}.hero .fine{display:none}.ping{--i:2}
-.strip{padding:50px 0 36px}.strip h2{font-size:29px}.strip .in p{font-size:17.5px;line-height:1.5;margin-top:10px}.strip .in .terms{font-weight:700;margin-top:12px}.terms span{display:block}.strip a{display:flex;align-items:center;justify-content:space-between;min-height:54px;margin-top:20px;padding:4px 18px;border:1.5px solid var(--ink);border-radius:14px;text-decoration:none}.strip a::after{content:"";width:9px;height:9px;border:solid;border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.ping{--i:2}
+.hero .card{padding:16px 16px 8px;border-radius:22px;margin-top:15px}.hero .card h2{font-size:21px}.hero .card .sub{margin:1px 0 11px;font-size:16px}.hero .card label{margin-bottom:8px}.hero .card input:not(.hp),.hero .card select{height:48px;font-size:16.5px}.pair{gap:8px}.pair select{font-size:16px;padding-inline:12px 28px;background-position:left 11px center;background-size:13px}.hero .card .btn{min-height:54px;margin-top:3px}.hero .card .fine{margin-top:3px;font-size:14.5px}
+.oath{margin-top:20px;font-size:16.5px}
+.strip h2{font-size:29px;line-height:1.14}.strip .in>div:first-child>p{font-size:17.5px;margin-top:10px}.strip a{display:flex;justify-content:space-between;min-height:54px;margin-top:18px;padding:4px 18px}.duo .m{max-width:97%;font-size:16.5px}.duo .chat{padding-bottom:98px}
+.tale h2{font-size:29px;line-height:1.14}.log{margin-top:22px}.log li{padding-bottom:17px}.gone{min-height:410px;border-radius:22px}.gone>div{padding:22px 20px}.gone strong{font-size:43px}.moral{font-size:20.5px}.moral small{font-size:16px}
 /* השיחה עם דני: מקצה לקצה, בלי כרטיס בתוך כרטיס */
-.talk{padding-block:0 32px}.talk .again{margin-inline:-20px;border-radius:0;padding:48px 20px 44px;scroll-margin-top:0}.talk .again h2{font-size:28px;line-height:1.16}.talk .again .lead{margin-top:10px}
-.tabs,.trades{flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:18px -20px 14px;padding:4px 20px;padding-inline-end:48px;-webkit-mask-image:linear-gradient(to right,transparent,#000 48px);mask-image:linear-gradient(to right,transparent,#000 48px)}.tabs::-webkit-scrollbar,.trades::-webkit-scrollbar,.un ul::-webkit-scrollbar{display:none}
+.talk{padding-block:0}.talk .again{margin-inline:-20px;border-radius:0;background:radial-gradient(90% 34% at 50% 52%,rgb(52 146 90/.6),rgb(30 104 62/.3) 50%,transparent 82%),linear-gradient(#0c3823,#062516);padding:48px 20px 44px;scroll-margin-top:0}.talk .again h2{font-size:28px;line-height:1.16}.talk .again .lead{margin-top:10px}
+.tabs,.trades{flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:18px -20px 14px;padding:4px 20px;padding-inline-end:48px;-webkit-mask-image:linear-gradient(to right,transparent,#000 48px);mask-image:linear-gradient(to right,transparent,#000 48px)}.tabs::-webkit-scrollbar,.trades::-webkit-scrollbar{display:none}
 .tabs button,.trades button{flex:none;min-height:48px;padding:5px 18px;border-radius:24px;font-size:16.5px}
-.by{font-size:13px;line-height:1.2}.story{margin-top:24px}
+.by{font-size:13px;line-height:1.2}
 .steps{gap:20px;margin-top:28px}.steps b{font-size:18.5px}.steps li{text-wrap:pretty}
-/* מה שהלקוח חשב: כרטיסים שמחליקים לצד */
-.un ul{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;margin:24px -20px 0;padding:4px 20px 20px}.un li{flex:0 0 min(296px,82%);scroll-snap-align:start;background:var(--white);border-radius:20px;padding:18px;box-shadow:0 10px 24px -14px rgb(11 51 32/.4)}
-.un q{background:#cdeedb;box-shadow:none;border-radius:18px;border-end-start-radius:4px;padding:11px 16px;font-size:18px;line-height:1.35}.un li p{margin:14px 2px 18px;font-size:16.5px;line-height:1.5}.un li b{font-size:16.5px;padding:5px 12px}
-.un .num{margin-top:14px;padding:0;background:none;font-size:16.5px;font-weight:400;line-height:1.55}
+/* ״אז אמרתם״: שניים בשורה */
+.tried dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;margin-top:26px}.tried dt{height:122px;font-size:17px}.tried dd{margin-top:11px;font-size:16.5px;line-height:1.38}.tried dl>div:nth-child(1) span{width:118px;height:114px;font-size:26px}.tried dl>div:nth-child(2) span{padding:13px 10px;gap:9px}.tried dl>div:nth-child(2) span::before{width:30px;height:30px}.tried dl>div:nth-child(3) span{font-size:15.5px;padding:3px 8px}.tried dl>div:nth-child(4) span{padding:12px 14px}.tried .end{font-size:20.5px;margin-top:32px}
+.num2{margin-top:22px;font-size:16.5px}
+/* הילות בגודל קבוע, כדי שלא יימרחו לאורך מסך צר */
+.strip{background:var(--ticks) right top/100px 40px repeat-x,radial-gradient(260px 260px at 50% calc(100% - 200px),rgb(255 246 196/.95),rgb(255 232 122/.5) 48%,transparent 82%),linear-gradient(#ffd62e,#ffc60a)}.strip a{display:none}
+.tale{background:radial-gradient(300px 260px at 100% 0,rgb(255 236 150/.5),transparent 72%),linear-gradient(var(--white),#f3f7f0)}
+#revive{background:radial-gradient(330px 330px at 30% calc(100% - 290px),rgb(171 222 190/.7),transparent 76%),var(--paper)}
+.vow{background:radial-gradient(300px 280px at 100% 0,rgb(171 222 190/.55),transparent 74%),var(--white)}
+.about{background:radial-gradient(300px 280px at 50% 240px,rgb(255 226 110/.5),transparent 76%),linear-gradient(var(--paper),var(--white) 200px)}
+.final{background:radial-gradient(330px 460px at 50% 460px,rgb(48 140 86/.55),transparent 78%),linear-gradient(#0c3823,#062516)}
 /* מחשבון: השאלה והמספר באותה שורה */
 .calc .two{margin-top:28px;gap:36px}.dial{gap:22px}.dial>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;align-items:end}.dial label{font-size:17px}.dial output{font-size:28px;line-height:1.1;margin:0}.dial input{grid-column:1/-1}
-.tot>b{margin-bottom:22px}.calc .fine{margin-top:24px}
+.tot>b{margin-bottom:22px}.calc .fine{margin-top:24px}.calc{background:radial-gradient(90% 30% at 50% 66%,rgb(255 210 31/.17),transparent 76%),radial-gradient(90% 40% at 0 100%,rgb(42 132 80/.5),transparent 78%),linear-gradient(#0b3320,#062516)}
 /* הצעת המחיר: כותרות בלבד, והפירוט בלחיצה */
 .offer{padding-top:68px}.doc{margin-top:26px;padding:24px 18px 26px}.doc .first{margin-top:16px}.doc:not(.full) .row:not(.first):not(.keep) p{display:none}.doc .row:not(.first){padding:11px 0;gap:2px 16px}.doc .row b{font-size:17.5px}.doc .first b{font-size:20px}.doc .first:not(.back) em{grid-row:1;font-size:32px}.doc .first p{grid-column:1/-1}.row p{font-size:16px}
 .more{display:block;min-height:48px;padding:4px 0;background:none;border:0;color:var(--green);font-weight:600;font-size:16.5px;text-decoration:underline;text-underline-offset:4px}
@@ -49,11 +55,12 @@ section{padding-block:56px}h2{font-size:30px;line-height:1.14}.lead{font-size:17
 /* מי אני */
 .plate{max-width:none;aspect-ratio:1/.94}.about .two{gap:28px}.about .tx p{font-size:17px;line-height:1.55;margin-top:12px}
 /* שאלות, טופס ותחתית */
-.faq .list{margin-top:22px}details{border-radius:14px;padding-inline:16px}summary{font-size:17.5px;padding-block:15px;text-wrap:balance}details p{font-size:16.5px;padding-bottom:16px}
+.big3{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}.big3 h3{font-size:21px;margin-bottom:4px}.big3 p{font-size:16.5px;line-height:1.5}.more-q{margin-top:36px}.faq .list{margin-top:14px}details{border-radius:14px;padding-inline:16px}summary{font-size:17.5px;padding-block:15px;text-wrap:balance}details p{font-size:16.5px;padding-bottom:16px}
 .final .card{margin-top:24px;padding:20px 18px}.card label{font-size:16.5px;margin-bottom:14px}.card input,.card select{height:54px;border-radius:12px;font-size:17px}
 }
 /* טלפונים צרים */
-@media(max-width:389px){.hero .phone{width:calc(100vw - 52px)}.ping{margin-inline:6px;padding-inline:14px}.ping b{font-size:17.5px}.ping em{font-size:22px}.hero .m{font-size:15.5px;padding-inline:11px}.hero .scr header{padding-inline:11px;gap:7px;font-size:16px}.who{white-space:nowrap}.scr header small{font-size:12.5px}.hero .btn,.stick .btn,.card .btn,.go2 .btn,.calc .btn{font-size:18.5px;padding-inline:12px}.note{padding-inline:16px}.note div{gap:10px;font-size:16px}.board .sum b{font-size:21px}.board .sum span{font-size:15px}.tot>b{font-size:42px}}
-@media(min-width:601px) and (max-width:900px){.hero .chat{padding-bottom:128px}}
+@media(max-width:389px){.duo .phone{width:calc(100vw - 56px)}.ping{margin-inline:6px;padding-inline:14px}.ping b{font-size:17.5px}.ping em{font-size:22px}.duo .m{font-size:15.5px;padding-inline:11px}.duo .scr header{padding-inline:11px;gap:7px;font-size:16px}.who{white-space:nowrap}.scr header small{font-size:12.5px}.stick .btn,.card .btn,.go2 .btn,.calc .btn{font-size:18.5px;padding-inline:12px}.note{padding-inline:16px}.note div{gap:10px;font-size:16px}.board .sum b{font-size:21px}.board .sum span{font-size:15px}.tot>b{font-size:42px}}
+@media(min-width:601px) and (max-width:900px){.duo .chat{padding-bottom:122px}.hero .card{padding:24px}}
 /* טלפון שוכב */
-@media(max-height:480px) and (max-width:950px){.nav{position:static}h1{font-size:44px}.hero .lead{max-width:none}}
+@media(max-height:480px) and (max-width:950px){.nav{position:static}h1{font-size:40px}.hero .lead{max-width:none}}
+@media(max-width:345px){#lead0 .pair{display:block}}

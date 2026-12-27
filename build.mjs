@@ -17,8 +17,9 @@ const css=(await rd('src/style.css')+await rd('src/media.css')+await rd('src/pho
 const js=(await rd('src/app.js')).replace('__CONFIG__',()=>json({...CFG,formId,formKey})).replace('__NICHES__',()=>shekel(json(NICHES)));
 const P=JSON.parse(await rd('src/promise.json')); // נוסח ההבטחה וההחזר. משנים שם, ומתעדכן בכל הדף
 const LOGO=(await rd('src/brand/logo.svg')).trim(),POLA='<svg viewBox="0 0 100 100" focusable="false"><use href="#pola"/></svg>'; // הדמות מצוירת פעם אחת בתוך הלוגו
+const SCENE=(await rd('src/brand/scene.svg')).trim();
 const LOGO2=LOGO.replace(/<symbol.*?<\/symbol>/s,''); // לוגו שני באותו עמוד, בלי לשכפל את הציור
-const make=async f=>{let page=shekel((await rd('src/'+f)).replace('/*CSS*/',()=>css).replaceAll('/*ORIGIN*/',ORIGIN).replace('/*JS*/',()=>js).replaceAll('{{NAME}}',NAME).replace('{{LOGO}}',()=>LOGO).replace('{{LOGO2}}',()=>LOGO2).replaceAll('{{POLA}}',()=>POLA)
+const make=async f=>{let page=shekel((await rd('src/'+f)).replace('/*CSS*/',()=>css).replaceAll('/*ORIGIN*/',ORIGIN).replace('/*JS*/',()=>js).replaceAll('{{NAME}}',NAME).replace('{{LOGO}}',()=>LOGO).replace('{{LOGO2}}',()=>LOGO2).replaceAll('{{POLA}}',()=>POLA).replace('{{SCENE}}',()=>SCENE)
  .replace(/{{P:(\w+)}}/g,(_,k)=>{if(!P[k])throw Error('promise '+k);return P[k]})
  .replace(/<!--PIXEL-->(.*?)<!--\/PIXEL-->/gs,(_,x)=>CFG.pixelId?x:'').replace(/<!--NOPIXEL-->(.*?)<!--\/NOPIXEL-->/gs,(_,x)=>CFG.pixelId?'':x));
  if(page.includes('/*SCHEMA*/'))page=page.replace('/*SCHEMA*/',()=>schema(page));
@@ -43,7 +44,7 @@ await fs.writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<
 const V='@fontsource-variable/google-sans/files/google-sans-',ascii=Array.from({length:95},(_,i)=>String.fromCharCode(32+i)).join('');
 await fs.writeFile('dist/f/he.woff2',await nm(V+'hebrew-wght-normal.woff2'));
 await fs.writeFile('dist/f/la.woff2',await subset(await nm(V+'latin-wght-normal.woff2'),ascii+'\u00a0\u00b7\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026',{targetFormat:'woff2'}));
-await fs.writeFile('dist/f/sig.woff2',await subset(await nm('@fontsource/gveret-levin/files/gveret-levin-hebrew-400-normal.woff2'),'נועם',{targetFormat:'woff2'}));
+await fs.writeFile('dist/f/sig.woff2',await subset(await nm('@fontsource/gveret-levin/files/gveret-levin-hebrew-400-normal.woff2'),'נועם פתק על המסך',{targetFormat:'woff2'}));
 
 // התמונה של נועם
 const ph=await fs.readFile('src/noam.avif');
@@ -58,7 +59,7 @@ const line=(t,x,y,s,fill)=>{let o='';for(const w of t.match(/\d+|\D/g)){const f=
 let t='';for(let i=0;i<120;i++)t+=`<path d="M${i*10+.5} 506v${i%10?(i%5?10:17):24}" stroke="#10231a" stroke-width="1.5"/>`;
 const at=(svg,x,y,w,h)=>svg.replace('<svg ',`<svg x="${x}" y="${y}" `).replace(/ width="[\d.]+" height="[\d.]+"/,` width="${w}" height="${h}"`);
 const pola=await rd('src/brand/pola.svg'),top=await rd('src/brand/logo-top.svg');
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><path fill="#0b3320" d="M0 0h1200v630H0z"/>${at(pola,60,50,404,404)}${at(top,838,44,286,138)}${line('או שהלקוח חוזר,',1124,292,81,'#fff')}${line('או שהכסף חוזר.',1124,381,81,'#fff')}<path fill="#ffd21f" d="M0 506h1200v124H0z"/>${t}${line('מחזירה לחיים הצעות מחיר שנתקעו',1124,586,35,'#10231a')}</svg>`;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><path fill="#0b3320" d="M0 0h1200v630H0z"/>${at(pola,60,50,404,404)}${at(top,838,44,286,138)}${line('מכניסים לעסק שלכם',1124,268,55,'#fff')}${line('עוד עשרות אלפי שקלים',1124,338,55,'#ffd21f')}${line('מהצעות מחיר שהלכו לפח',1124,408,55,'#fff')}<path fill="#ffd21f" d="M0 506h1200v124H0z"/>${t}${line('מחזירה לחיים הצעות מחיר שנתקעו',1124,586,35,'#10231a')}</svg>`;
 await sharp(Buffer.from(svg)).jpeg({quality:88,mozjpeg:true}).toFile('dist/og.jpg');
 
 // פאביקון ואייקונים לטלפון, קבצים מוכנים
