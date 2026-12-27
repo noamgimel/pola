@@ -18,11 +18,27 @@ const from=(()=>{const o={};for(const k of['utm_source','utm_medium','utm_campai
  return{utm_source:'direct',...o,traffic_source:a,traffic_source_label:'פולה · '+b, // כך מבדילים בגי וור בין פולה למשפכים אחרים
  is_test:TEST,...(fb&&{fbclid:fb}),...(h&&{referrer_host:h})}})();
 
+/* גלילה. בספארי הגלילה המובנית נגמרת אחרי חמישית שנייה ונראית כמו קפיצה, לכן התנועה כאן שלנו.
+   מי שביטל תנועה במכשיר מקבל מעבר עדין בלי תזוזה, ומי שנוגע במסך באמצע עוצר אותה */
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),ease=t=>t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2;let roll=0;
+const run=(ms,step,done)=>{const t0=performance.now();let id=0;const f=now=>{const t=Math.min(1,Math.max(0,now-t0)/ms);step(ease(t));if(t<1)id=roll=requestAnimationFrame(f);else done&&done()};id=roll=requestAnimationFrame(f)};
+const halt=()=>cancelAnimationFrame(roll);for(const e of['wheel','touchstart','keydown'])addEventListener(e,halt,{passive:true});
+const glide=(to,done)=>{halt();const a=scrollY,y=()=>Math.max(0,Math.min(to(),document.documentElement.scrollHeight-innerHeight)),d=Math.abs(y()-a);if(d<2)return done&&done();
+ if(calm.matches){const m=$('#main'),out=m.animate([{opacity:1},{opacity:0}],{duration:130,fill:'forwards'});out.onfinish=()=>{scrollTo(0,y());out.cancel();m.animate([{opacity:0},{opacity:1}],{duration:240});done&&done()};return}
+ run(Math.min(1400,420+9*Math.sqrt(d)),k=>scrollTo(0,a+(y()-a)*k),done)};
+const spot=e=>{const c=getComputedStyle(e),p=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;return()=>e.getBoundingClientRect().top+scrollY-p-(parseFloat(c.scrollMarginTop)||0)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.classList.contains('skip')||e.metaKey||e.ctrlKey||e.shiftKey)return;const h=a.getAttribute('href'),t=h==='#top'?null:$(h);if(!t&&h!=='#top')return;e.preventDefault();
+ glide(t?spot(t):()=>0,()=>{if(!t)return history.replaceState(null,'',location.pathname+location.search);history.pushState(null,'',h);const f=t.querySelector('h2')||t;f.tabIndex=-1;f.focus({preventScroll:true})})});
+// בטלפון: אם מה שנפתח נמצא מתחת למסך, גוללים אליו
+const reveal=e=>{if(innerWidth>900)return;const n=$('.nav').getBoundingClientRect().bottom,t=e.getBoundingClientRect().top;if(t<n||t>innerHeight*.4)glide(()=>e.getBoundingClientRect().top+scrollY-Math.max(0,$('.nav').getBoundingClientRect().bottom)-12)};
+// הכפתור שנבחר עובר לאמצע השורה הנגללת
+const center=b=>{const p=b.parentNode;if(p.scrollWidth<=p.clientWidth+1)return;const r=b.getBoundingClientRect(),q=p.getBoundingClientRect();p.scrollBy({left:r.left+r.width/2-q.left-q.width/2,behavior:calm.matches?'auto':'smooth'})};
+
 /* הדגמה: מה דני עונה, איך פולה מקדמת, ומה מגיע לבעל העסק */
-const perg=(c,l,x='')=>`<svg viewBox="0 0 120 90" role="img" aria-label="${l}"><path fill="#dcebf3" d="M0 0h120v90H0z"/><path fill="#f7f4ec" d="M0 18h46v52H0z"/><path fill="#9fb7c4" d="M10 34h22v36H10z"/><path fill="#7fae6f" d="M0 70h120v20H0z"/><path fill="#d9cfbd" d="M34 70h78l8 12H26z"/><g fill="${c}"><path d="M40 24h74v5H40z"/><path d="M104 29h5v46h-5zM44 29h4v41h-4z"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${43+i*8} 18h3.5v7h-3.5z"/>`).join('')}</g><path fill="#5d4a3a" d="M62 58h30v3H62zM66 61h2.5v13H66zM86 61h2.5v13H86z"/><path fill="#fefefd" d="M56 63h7v3h-7zM92 63h7v3h-7zM57 66h1.5v8H57zM61 66h1.5v8H61zM93 66h1.5v8H93zM97 66h1.5v8H97z"/>${x}</svg>`;
+const perg=(c,l,x='')=>`<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${l}"><path fill="#dcebf3" d="M0 0h120v90H0z"/><path fill="#f7f4ec" d="M0 18h46v52H0z"/><path fill="#9fb7c4" d="M10 34h22v36H10z"/><path fill="#7fae6f" d="M0 70h120v20H0z"/><path fill="#d9cfbd" d="M34 70h78l8 12H26z"/><g fill="${c}"><path d="M40 24h74v5H40z"/><path d="M104 29h5v46h-5zM44 29h4v41h-4z"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${43+i*8} 18h3.5v7h-3.5z"/>`).join('')}</g><path fill="#5d4a3a" d="M62 58h30v3H62zM66 61h2.5v13H66zM86 61h2.5v13H86z"/><path fill="#fefefd" d="M56 63h7v3h-7zM92 63h7v3h-7zM57 66h1.5v8H57zM61 66h1.5v8H61zM93 66h1.5v8H93zM97 66h1.5v8H97z"/>${x}</svg>`;
 const WOOD=[['אגוז','#6b4327'],['אלון','#b98a52'],['טיק','#97602f']],pics=`<span class="pics">${WOOD.map(w=>`<span>${perg(w[1],'פרגולה בגוון '+w[0])}${w[0]}</span>`).join('')}</span>`;
 const vid=`<span class="vid">${perg('#97602f','סרטון של לקוחות מרוצים ליד הפרגולה שלהם','<circle cx="81" cy="48" r="4.5" fill="#c98f6b"/><path fill="#0c7a41" d="M75 53h12v13H75z"/><circle cx="95" cy="47" r="4.5" fill="#e0ab86"/><path fill="#ffd21f" d="M89 52h12v14H89z"/>')}<i aria-hidden="true"></i><small>0:42</small></span>`;
-const OPEN='היי דני, כאן פולה, העוזרת הדיגיטלית של פרגולות דוגמה. לפני 9 ימים קיבלת מאיתנו הצעה לפרגולה. איפה זה עומד אצלך? להסרה אפשר לכתוב ״הסר״.';
+const BY='<i class="by">פולה</i>',OPEN='היי דני, כאן פולה, העוזרת הדיגיטלית של <mark>שם העסק</mark>. איפה זה עומד עם הפרגולה?<span class="d"> להסרה אפשר לכתוב ״הסר״.</span>';
 const DEMO=[
 ['קצת יקר לי',['קצת יקר לי.','מבינה. מה הכי חשוב לך להשאיר בפרגולה, ועל מה אפשר לוותר?','המראה של העץ. קיוויתי להישאר מתחת ל־28 אלף','יש אלומיניום בגוון עץ ב־27,000 ₪. ככה זה נראה:'+`<span class="pics one"><span>${perg('#a8784c','פרגולה מאלומיניום בגוון עץ')}אלומיניום בגוון עץ</span></span>`,'בדיוק כזה! תתקשרו אליי אחרי ארבע'],'דני מחכה לשיחה',[['להתקשר','היום, אחרי 16:00'],['רוצה','אלומיניום, 27,000 ₪'],['ההצעה המקורית','32,000 ₪']],'פולה שאלה מה חשוב לו, והציעה אפשרות שאישרתם לה מראש.'],
 ['צריך להתייעץ בבית',['אני צריך להתייעץ בבית.','ברור. מה יעזור לכם להחליט יחד, תמונות או פירוט של מה שכלול?','פירוט. שאלו אותי אם זה כולל תאורה','כן. תאורה, צביעה והתקנה, הכול בתוך המחיר. אפשר להעביר את ההודעה הזאת הביתה.','מעולה, נשב על זה בשבת','מתאים שאכתוב לך ביום ראשון?','כן'],'לחזור לדני ביום ראשון',[['מה עצר אותו','לא היה ברור מה כלול'],['נשלח','פירוט מלא'],['ביום ראשון','פולה כותבת לו']],'אתם לא צריכים לזכור. פולה זוכרת.'],
@@ -33,10 +49,11 @@ const DEMO=[
 const AT=['11:20','12:35','21:04','10:12','09:41','13:08']; // השעה על המסך של דני
 $('#tabs').innerHTML=DEMO.map((d,i)=>`<button type="button" role="tab" id="t${i}" aria-controls="stage">${d[0]}</button>`).join('');
 let cur=0;const show=(i,anim)=>{cur=i;const[,m,t,r,w]=DEMO[i];$$('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1});$('#stage').setAttribute('aria-labelledby','t'+i);
- $('#stage .bar span').textContent=AT[i];$('#chat').innerHTML=`<p class="m">${OPEN}</p>`+m.map((x,j)=>`<p class="m pop ${j%2?'':'c'}" style="--i:${j}">${x}</p>`).join('');
- $('#note').innerHTML=`<h3>${t}</h3>`+r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');$('#what').textContent=w;
+ $('#stage .bar span').textContent=AT[i];$('#chat').innerHTML=`<p class="old">הצעה לפרגולה, 9 ימים בלי תשובה</p><p class="m">${BY+OPEN}</p>`+m.map((x,j)=>`<p class="m pop ${j%2?'':'c'}" style="--i:${j}">${j%2?BY:''}${x}</p>`).join('');
+ $('#note').innerHTML=`<small>ואצלכם בטלפון</small><h3>${t}</h3>`+r.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');$('#what').textContent=w;const nx=DEMO[(i+1)%DEMO.length][0];$('#next').textContent=`ואם דני עונה ״${nx}״`+(nx.endsWith('?')?'':'?');center($('#t'+i));
  const s=$('#stage');s.classList.remove('go');if(anim){void s.offsetWidth;s.classList.add('go')}};
-$$('#tabs button').forEach((b,i)=>{b.onclick=()=>{show(i,1);ev('demo_choice',{answer:DEMO[i][0]})};b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){const j=(i+d+DEMO.length)%DEMO.length;show(j,1);$('#t'+j).focus()}}});show(0);
+const choose=i=>{show(i,1);reveal($('#tabs'));ev('demo_choice',{answer:DEMO[i][0]})};$('#next').onclick=()=>choose((cur+1)%DEMO.length);
+$$('#tabs button').forEach((b,i)=>{b.onclick=()=>choose(i);b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){const j=(i+d+DEMO.length)%DEMO.length;show(j,1);$('#t'+j).focus()}}});show(0);
 
 /* מחשבון */
 let touched=false,k=1,calc={};const price=v=>{const x=2000*Math.pow(100,v/100),s=x<10000?500:x<50000?1000:5000;return Math.round(x/s)*s};
@@ -50,10 +67,10 @@ const NICHES=__NICHES__,TR=NICHES.map(n=>n.trade);
 $('#tr').insertAdjacentHTML('beforeend',TR.map(t=>`<option>${t}</option>`).join(''));$('#trades').innerHTML=TR.map((t,i)=>`<button type="button" role="tab" id="n${i}" aria-controls="ex">${t}</button>`).join('');
 let mine='';const pick=(i,user)=>{const n=NICHES[i],b=$$('#trades button');b.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);x.tabIndex=i===j?0:-1});$('#ex').setAttribute('aria-labelledby','n'+i);
  const go='<a class="btn dk" href="#form">לנסות על לקוח אחד, בחינם</a>';
- $('#ex').innerHTML=n.talk?`<div class="slip"><small>הצעה שנתקעה</small><b>${n.what}</b><em>${n.sum}</em><span>${n.when}, ואין תשובה</span></div><div class="chat">${n.talk.map(([w,x],j)=>`<p class="m pop ${w==='c'?'c':''}" style="--i:${j}">${x}</p>`).join('')}</div><div class="got"><div><small>ואצלכם בטלפון</small><b>${n.note}</b><p>${n.next}</p></div>${go}</div><p class="fine">המחשה. השמות והסכומים מומצאים.</p>`
+ $('#ex').innerHTML=n.talk?`<div class="slip"><small>הצעה שנתקעה</small><b>${n.what}</b><em>${n.sum}</em><span>${n.when}, ואין תשובה</span></div><div class="chat">${n.talk.map(([w,x],j)=>`<p class="m pop ${w==='c'?'c':''}" style="--i:${j}">${w==='c'?'':BY}${x}</p>`).join('')}</div><div class="got"><div><small>ואצלכם בטלפון</small><b>${n.note}</b><p>${n.next}</p></div>${go}</div><p class="fine">המחשה. השמות והסכומים מומצאים.</p>`
   :`<div class="else"><h3>התחום שלכם לא כאן?</h3><p>אם אתם שולחים הצעות מחיר ומחכים לתשובה, זה אותו סיפור. כתבו לנו בטופס מה אתם עושים.</p>${go}</div>`;
  const e=$('#ex');e.classList.remove('go');if(user){void e.offsetWidth;e.classList.add('go');ev('trade_example',{trade:n.trade});if(!$('#tr').value||$('#tr').value===mine){mine=n.trade;setT(mine)}}};
-$$('#trades button').forEach((b,i)=>{b.onclick=()=>pick(i,1);b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){const j=(i+d+TR.length)%TR.length;pick(j,1);$('#n'+j).focus()}}});
+$$('#trades button').forEach((b,i)=>{b.onclick=()=>{pick(i,1);reveal($('#ex'))};b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(d){const j=(i+d+TR.length)%TR.length;pick(j,1);$('#n'+j).focus()}}});
 
 /* טופס */
 const other=()=>{$('#ot').closest('label').hidden=$('#tr').value!=='אחר'};const setT=t=>{if(TR.includes(t)){$('#tr').value=t;$('#tr').dispatchEvent(new Event('input',{bubbles:true}))}};
@@ -79,5 +96,5 @@ $('#lead').onsubmit=async e=>{e.preventDefault();const f=e.target,say=$('.say'),
 if(CONFIG.whatsapp){const u='https://wa.me/'+CONFIG.whatsapp,t='היי, יש לי שאלה על המעקב אחרי הצעות מחיר';for(const[p,c]of[['.act',''],['#stick','btn wa']]){const a=document.createElement('a');a.href=u+'?text='+encodeURIComponent(t);a.className=c;a.textContent=c?'וואטסאפ':'יש לי שאלה, בוואטסאפ';$(p).append(a)}}
 $$('[data-d]').forEach(b=>b.onclick=()=>$('#'+b.dataset.d).showModal());
 const vis=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));$('#stick').classList.toggle('on',!vis.size)});[$('.hero'),$('#form')].forEach(e=>io.observe(e));
-const once=new IntersectionObserver(es=>{if(es[0].isIntersecting){show(cur,1);ev('demo_view');once.disconnect()}},{threshold:.35});once.observe($('#stage'));
+const once=new IntersectionObserver(es=>{if(es[0].isIntersecting){show(cur,1);ev('demo_view');once.disconnect()}},{rootMargin:'0px 0px -22% 0px'});once.observe($('#stage header'));
 }
