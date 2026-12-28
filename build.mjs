@@ -15,6 +15,7 @@ await fs.rm('dist',{recursive:true,force:true});for(const d of['f','i'])await fs
 // הדף: עיצוב וקוד נכנסים לתוך הקובץ, בקשה אחת
 const css=(await rd('src/style.css')+await rd('src/media.css')+await rd('src/phone.css')).replace(/\n+/g,'\n'),json=x=>JSON.stringify(x).replace(/</g,'\\u003c'),shekel=x=>x.replace(/(\d) ₪/g,'$1\u00a0₪');
 const js=(await rd('src/app.js')).replace('__CONFIG__',()=>json({...CFG,formId,formKey})).replace('__NICHES__',()=>shekel(json(NICHES)));
+const TRADES=JSON.parse(await rd('src/demo/trades.json')),demoCss=(await rd('src/demo/demo.css')).replace(/\n+/g,'\n');
 const P=JSON.parse(await rd('src/promise.json')); // נוסח ההבטחה וההחזר. משנים שם, ומתעדכן בכל הדף
 const LOGO=(await rd('src/brand/logo.svg')).trim(),POLA='<svg viewBox="0 0 100 100" focusable="false"><use href="#pola"/></svg>'; // הדמות מצוירת פעם אחת בתוך הלוגו
 const SCENE=(await rd('src/brand/scene.svg')).trim();
@@ -37,6 +38,10 @@ const schema=page=>{const u=ORIGIN+'/',desc=page.match(/<meta name="description"
   {'@type':'Service','@id':u+'#service',name:NAME+', סוכנת AI למעקב אחרי הצעות מחיר',serviceType:'מעקב אחרי הצעות מחיר בוואטסאפ',description:desc,provider:{'@id':u+'#org'},areaServed:{'@type':'Country',name:'ישראל'},availableLanguage:'he',audience:{'@type':'BusinessAudience',audienceType:NICHES.filter(n=>n.talk).map(n=>n.trade).join(', ')}},
   {'@type':'FAQPage','@id':u+'#faq',inLanguage:'he-IL',mainEntity:faq}]})};
 await make('index.html');await make('privacy.html');await make('404.html');
+// הדמו לשיחה עם לקוח, בכתובת /demo. יש לו עיצוב וקוד משלו, והוא לא מופיע בגוגל
+{const d=x=>rd('src/demo/'+x),js=(await d('demo.js')).replace('__TRADES__',()=>json(JSON.parse(shekel(JSON.stringify(TRADES)))));
+ let page=(await d('demo.html')).replaceAll('{{NAME}}',NAME).replace('{{LOGO}}',()=>LOGO).replace('{{POLA}}',()=>POLA).replace('{{P:row}}',()=>P.row).replace('/*CSS*/',()=>'').replace('<style></style>',()=>'<style>'+demoCss+'</style>').replace('/*JS*/',()=>js);
+ if(/__TRADES__|{{|\/\*(CSS|JS)\*\//.test(page))throw Error('נשאר סימון שלא הוחלף בדמו');await fs.writeFile('dist/demo.html',page)}
 await fs.writeFile('dist/robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 await fs.writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/','/privacy'].map(p=>`<url><loc>${ORIGIN}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 

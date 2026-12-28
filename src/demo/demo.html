@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הדמו של {{NAME}}</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/f/he.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/f/la.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b3320">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header class="top"><button type="button" class="logo" id="home" aria-label="{{NAME}}, לתחילת הדמו">{{LOGO}}</button>
+<nav class="tape" id="tape" aria-label="שלבי הדמו"><i class="pull" aria-hidden="true"></i><ol></ol></nav>
+<button type="button" class="edit" id="edit">פרטי העסק</button></header>
+
+<main id="main">
+<section class="ch setup" data-ch="0" aria-labelledby="h0"><div class="col">
+<h1 id="h0" tabindex="-1">ככה פולה תעבוד בעסק שלכם</h1>
+<p class="lead">ממלאים כמה פרטים, וכל הדמו מתעדכן לפיהם.</p>
+<form id="form" autocomplete="off" novalidate>
+<fieldset><legend>העסק</legend>
+<label>שם העסק<input name="biz" maxlength="40"></label><label>השם הפרטי שלכם<input name="owner" maxlength="20"></label><label>תחום<select name="trade"></select></label></fieldset>
+<fieldset><legend>הצעה אחת לדוגמה</legend>
+<label>מה הצעתם<input name="item" maxlength="40"></label><label>סכום בשקלים<input name="sum" inputmode="numeric" maxlength="10"></label><label>מתי נשלחה<select name="age"><option value="16">לפני שבועיים</option><option value="31">לפני חודש</option><option value="61" selected>לפני חודשיים</option><option value="92">לפני 3 חודשים</option><option value="122">לפני 4 חודשים</option><option value="153">לפני 5 חודשים</option></select></label></fieldset>
+<fieldset><legend>מה פולה יודעת, כי אתם אישרתם</legend>
+<label>על מה הלקוח יכול לוותר<input name="drop" maxlength="30" placeholder="למשל: התאורה"></label><label>המחיר בלי זה<input name="alt" inputmode="numeric" maxlength="10"></label><label><span id="q"></span><input name="fact" maxlength="90" placeholder="למשל: בערך שבועיים"></label></fieldset>
+<fieldset><legend>כל ההצעות הפתוחות</legend>
+<label>כמה יש<input name="n" inputmode="numeric" maxlength="4"></label><label>שווי ממוצע בשקלים<input name="avg" inputmode="numeric" maxlength="9"></label><button class="btn" type="submit">מתחילים</button></fieldset>
+<p class="err" id="err" role="alert"></p>
+</form></div>
+<div class="side"><p class="cap">ההודעה הראשונה ללקוח</p><div class="phone" id="ph0"></div></div></section>
+
+<section class="ch open" data-ch="1" aria-labelledby="h1" hidden><div class="col">
+<h1 id="h1" tabindex="-1"><span class="big" id="total"></span><span id="open"></span></h1>
+<ul class="facts"><li id="first"></li><li>הולכים אחורה עד חצי שנה.</li><li>הצעה מהשבועיים האחרונים לא נכנסת. אולי הלקוח עוד חושב.</li></ul></div>
+<div class="wall" id="wall1" role="list" aria-label="הצעות פתוחות, המחשה"></div></section>
+
+<section class="ch morning" data-ch="2" aria-labelledby="h2" hidden><div class="col">
+<h1 id="h2" tabindex="-1">בבוקר אתם מחליטים למי פולה כותבת</h1>
+<ul class="facts"><li>בלי אישור שלכם לא יוצאת הודעה ראשונה לאף לקוח.</li><li>מתחילים לאט: חמש הודעות בשלושת הימים הראשונים, ואחר כך עד עשר ביום.</li><li>ראשון עד חמישי, 10:00 עד 18:00. לא בשבת ולא בחג.</li></ul></div>
+<div class="side"><p class="cap">הטלפון שלכם</p><div class="phone" id="ph2"></div></div></section>
+
+<section class="ch talk" data-ch="3" aria-labelledby="h3" hidden>
+<div class="side cust"><p class="cap">הטלפון של הלקוח</p><div class="phone" id="phc"></div></div>
+<div class="mid"><h1 id="h3" tabindex="-1">עכשיו אתם הלקוח</h1><p class="lead" id="ask">מה עונים לפולה?</p><div class="opts" id="opts" role="group" aria-labelledby="ask"></div><p class="why" id="why" aria-live="polite"></p></div>
+<div class="side own"><p class="cap">הטלפון שלכם</p><div class="phone" id="pho"></div></div></section>
+
+<section class="ch report" data-ch="4" aria-labelledby="h4" hidden><div class="col">
+<h1 id="h4" tabindex="-1"><span class="big" id="alive"></span><span id="money"></span></h1>
+<ul class="sum" id="sum"></ul>
+<p class="lead" id="honest"></p></div>
+<div class="wall" id="wall4" role="list" aria-label="מה קרה עם כל הצעה, המחשה"></div></section>
+
+<section class="ch go" data-ch="5" aria-labelledby="h5" hidden>
+<h1 id="h5" tabindex="-1">מה צריך כדי להתחיל</h1>
+<div class="two"><div><h2>אתם</h2><ol><li><b>שולחים 30 הצעות מחצי השנה האחרונה</b>עם הטלפון של כל לקוח. אקסל, קובץ או צילום, מה שיש.</li><li><b>מאשרים בבוקר למי לכתוב</b>כמה דקות, מהטלפון.</li><li><b>מתקשרים תוך יום עבודה</b>לכל מי שרוצה להתקדם.</li></ol></div>
+<div><h2>נועם</h2><ol><li><b>מחבר מספר וואטסאפ נוסף לעסק</b>המספר שלכם ממשיך לעבוד כרגיל.</li><li><b>מלמד את פולה</b>מחירים, אפשרויות ותשובות שאתם מאשרים.</li><li><b>קורא כל תשובה לפני שהיא יוצאת</b>בתקופה הראשונה, עד שרואים שהכול עובד.</li></ol></div></div>
+<div class="oath"><p>{{P:row}}</p><button type="button" class="btn dk" id="copy">העתקת קישור לדמו הזה</button><p class="fine" id="copied" role="status"></p></div></section>
+</main>
+<aside class="note">המחשה. הלקוחות, השמות והתשובות מומצאים.</aside>
+
+<footer class="ctl"><button type="button" class="back" id="back">חזרה</button><p>המחשה. הלקוחות, השמות והתשובות מומצאים.</p><button type="button" class="btn" id="next">הבא</button></footer>
+<template id="polaface">{{POLA}}</template>
+<script>/*JS*/</script>
+</body>
+</html>
