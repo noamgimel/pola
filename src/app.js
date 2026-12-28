@@ -66,7 +66,7 @@ for(const e of $$('.dial input'))e.addEventListener('input',()=>{touched=true;dr
 const NICHES=__NICHES__,TR=NICHES.map(n=>n.trade);
 $$('#tr,#tr0').forEach(e=>e.insertAdjacentHTML('beforeend',TR.map(t=>`<option>${t}</option>`).join('')));$('#trades').innerHTML=TR.map((t,i)=>`<button type="button" role="tab" id="n${i}" aria-controls="ex">${t}</button>`).join('');
 let mine='';const pick=(i,user)=>{const n=NICHES[i],b=$$('#trades button');b.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);x.tabIndex=i===j?0:-1});$('#ex').setAttribute('aria-labelledby','n'+i);
- const go='<a class="btn dk" href="#form">לקבוע דמו בחינם</a>';
+ const go='<a class="btn dk" href="#form">לקביעת דמו חינמי</a>';
  $('#ex').innerHTML=n.talk?`<div class="slip"><small>הצעה שנתקעה</small><b>${n.what}</b><em>${n.sum}</em><span>${n.when}, ואין תשובה</span></div><div class="chat">${n.talk.map(([w,x],j)=>`<p class="m pop ${w==='c'?'c':''}" style="--i:${j}">${w==='c'?'':BY}${x}</p>`).join('')}</div><div class="got"><div><small>ואצלכם בטלפון</small><b>${n.note}</b><p>${n.next}</p></div>${go}</div><p class="fine">המחשה. השמות והסכומים מומצאים.</p>`
   :`<div class="else"><h3>התחום שלכם לא כאן?</h3><p>אם אתם שולחים הצעות מחיר ומחכים לתשובה, זה אותו סיפור. כתבו לנו בטופס מה אתם עושים.</p>${go}</div>`;
  const e=$('#ex');e.classList.remove('go');if(user){void e.offsetWidth;e.classList.add('go');ev('trade_example',{trade:n.trade});if(!$('#tr').value||$('#tr').value===mine){mine=n.trade;setT(mine,[''])}}};
@@ -93,7 +93,7 @@ f.onsubmit=async e=>{e.preventDefault();
  const b=f.querySelector('[type=submit]'),old=b.textContent;b.disabled=true;b.textContent='שולח...';
  try{const r=await fetch(CONFIG.leadUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:AbortSignal.timeout(20000)}),a=await r.json().catch(()=>({}));if(!r.ok||!a.success)throw r.status;
   if(window.fbq)fbq('track','Lead',{},{eventID:LID});if(/^(30|50|מעל)/.test(open))ev('QualifiedLead',{open});ev('lead_sent',{form:k?'top':'bottom'});
-  for(const q of K){const g=$('#lead'+q);g.removeAttribute('aria-labelledby');g.classList.add('done');g.innerHTML='<h3 tabindex="-1"></h3><p>אחזור אליכם לקבוע את הדמו, ותראו איך פולה יכולה לעבוד בשביל העסק שלכם.<br>נועם</p>';g.querySelector('h3').textContent=lead.name+', קיבלתי'}f.querySelector('h3').focus()
+  for(const q of K){const g=$('#lead'+q);g.removeAttribute('aria-labelledby');g.classList.add('done');g.innerHTML='<h3 tabindex="-1"></h3><p>אתקשר אליכם לתאם את הדמו, ותראו איך פולה יכולה לעבוד בשביל העסק שלכם.<br>נועם</p>';g.querySelector('h3').textContent=lead.name+', קיבלתי את הפרטים'}f.querySelector('h3').focus()
  }catch(x){b.disabled=false;b.textContent=old;ev('lead_error',{code:typeof x==='number'?x:0});say.textContent=(x===429?'נשלחו מכאן כבר כמה פניות. נסו שוב בעוד עשר דקות':'משהו נתקע והפרטים לא נשלחו. נסו שוב עוד רגע')+(CONFIG.whatsapp?', או כתבו לנו בוואטסאפ.':'.')}}}
 if(CONFIG.whatsapp){const u='https://wa.me/'+CONFIG.whatsapp,t='היי, יש לי שאלה על המעקב אחרי הצעות מחיר';for(const[p,c]of[['.act',''],['#stick','btn wa']]){const a=document.createElement('a');a.href=u+'?text='+encodeURIComponent(t);a.className=c;a.textContent=c?'וואטסאפ':'יש לי שאלה, בוואטסאפ';$(p).append(a)}}
 $$('[data-d]').forEach(b=>b.onclick=()=>$('#'+b.dataset.d).showModal());$('#menu').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.close()};
